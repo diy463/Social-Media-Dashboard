@@ -1,0 +1,79 @@
+{% extends 'social/base.html' %}
+
+{% block content %}
+<style>
+    .notif-container {
+        max-width: 600px;
+        margin: 30px auto;
+        background-color: #1c1c1c;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        color: #fff;
+    }
+    .notif-item {
+        padding: 12px 15px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        background-color: #2a2a2a;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background-color 0.2s;
+    }
+    .notif-item.new {
+        background-color: #4a4a8a;
+        font-weight: bold;
+    }
+    .notif-item:hover {
+        background-color: #3a3a3a;
+    }
+    .notif-message {
+        flex: 1;
+    }
+    .notif-time {
+        font-size: 0.8rem;
+        color: #ccc;
+        margin-left: 10px;
+    }
+    .mark-read-btn {
+        background: none;
+        border: none;
+        color: #ff5555;
+        cursor: pointer;
+        font-size: 0.9rem;
+    }
+</style>
+
+<div class="notif-container">
+    <h2>Notifications</h2>
+
+    {% if notifications %}
+        {% for notif in notifications %}
+            <div class="notif-item {% if not notif.read %}new{% endif %}">
+                <div class="notif-message">
+                    {% if notif.notif_type == 'like' %}
+                        <b>{{ notif.actor.username }}</b> liked your post.
+                    {% elif notif.notif_type == 'comment' %}
+                        <b>{{ notif.actor.username }}</b> commented: "{{ notif.message|slice:":50" }}{% if notif.message|length > 50 %}...{% endif %}"
+                    {% elif notif.notif_type == 'follow' %}
+                        <b>{{ notif.actor.username }}</b> started following you.
+                    {% elif notif.notif_type == 'tag' %}
+                        <b>{{ notif.actor.username }}</b> tagged you.
+                    {% endif %}
+                    <span class="notif-time">{{ notif.created|timesince }} ago</span>
+                </div>
+                {% if not notif.read %}
+                <form method="post" action="{% url 'mark_notification_read' notif.id %}">
+                    {% csrf_token %}
+                    <button class="mark-read-btn" type="submit">Mark as read</button>
+                </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No notifications yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

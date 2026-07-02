@@ -1,0 +1,45 @@
+<h2 style="text-align:center; color:#b98aff; margin-bottom:20px;">
+    {{ profile_user.username }}'s Followers
+</h2>
+
+<div class="followers-list">
+    {% for f in followers %}
+        <a href="{% url 'profile' f.follower.username %}" class="follower-card">
+            {{ f.follower.username }}
+        </a>
+    {% empty %}
+        <p style="color:#aaa; text-align:center;">No followers yet</p>
+    {% endfor %}
+</div>
+
+<style>
+/* Followers list container */
+.followers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* Each follower card as clickable link */
+.follower-card {
+    display: block;
+    background-color: #121212;  /* Dark black background */
+    border: 1px solid #6a3dbf;  /* Violet border */
+    padding: 12px 16px;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: #b98aff;  /* Light violet text */
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.follower-card:hover {
+    background-color: #6a3dbf;  /* Violet hover */
+    color: #fff;  /* White text on hover */
+    box-shadow: 0 4px 12px rgba(106, 61, 191, 0.5);
+}
+</style>

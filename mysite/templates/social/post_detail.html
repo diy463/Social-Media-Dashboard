@@ -1,0 +1,188 @@
+{% extends 'social/base.html' %}
+{% block content %}
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+    background-color: white; /* dark background */
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== POST CONTAINER ===== */
+.post-container {
+    max-width: 720px;
+    margin: 40px auto;
+    background-color: black;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.5);
+    padding-bottom: 20px; /* bottom spacing for comment form */
+}
+
+/* ===== HEADER ===== */
+.post-header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid black;
+}
+
+.post-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #fff;
+}
+
+/* ===== MEDIA ===== */
+.post-media img,
+.post-media video {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+    margin: 0;
+}
+
+/* ===== CAPTION ===== */
+.post-caption {
+    padding: 12px 15px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* ===== COMMENTS SECTION ===== */
+.comments-section {
+    padding: 0 15px;
+    
+}
+
+.comment {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid black;
+}
+
+.comment strong {
+    color: #fff;
+    margin-right: 5px;
+}
+
+.comment a {
+    color: #ff4d4d;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.comment a:hover {
+    text-decoration: underline;
+}
+
+/* ===== INSTAGRAM-STYLE COMMENT FORM ===== */
+.comment-form {
+    width: 700px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 8px 15px;
+    
+}
+
+.comment-form input[type="text"] {
+    flex: 1;
+    background: #2a2a2a;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 14px;
+    outline: none;
+}
+
+.comment-form button {
+    background: transparent;
+    color: white; 
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.comment-form button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.comment-form button:not(:disabled) {
+    opacity: 1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 768px) {
+    .post-container {
+        margin: 20px 15px;
+    }
+    .post-header h2 {
+        font-size: 16px;
+    }
+}
+</style>
+
+<div class="post-container">
+
+    <!-- Header -->
+    <div class="post-header">
+        <h2>{{ post.owner.username }}</h2>
+    </div>
+
+    <!-- Media -->
+    <div class="post-media">
+        {% if post.image %}
+            <img src="{{ post.image.url }}" alt="Post Image">
+        {% endif %}
+        {% if post.video %}
+            <video controls>
+                <source src="{{ post.video.url }}" type="video/mp4">
+            </video>
+        {% endif %}
+    </div>
+
+    <!-- Caption -->
+    <div class="post-caption">
+        <strong>{{ post.owner.username }}</strong> {{ post.caption }}
+    </div>
+
+    <!-- Comments -->
+    <div class="comments-section">
+        {% for c in post.comments.all %}
+            <div class="comment">
+                <span><strong>{{ c.user.username }}:</strong> {{ c.text }}</span>
+                {% if c.user == user %}
+                    <a href="{% url 'delete_comment' c.pk %}">Delete</a>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p style="color:#aaa; padding:5px 0;">No comments yet.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Add Comment Form -->
+    {% if user.is_authenticated %}
+        <div class="comment-form">
+            <form method="post" style="display:flex; width:100%;">
+                {% csrf_token %}
+                <input type="text" name="text" placeholder="Add a comment..." required>
+                <button type="submit">Post</button>
+            </form>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

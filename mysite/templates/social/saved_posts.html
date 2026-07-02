@@ -1,0 +1,97 @@
+{% extends 'social/base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: #0e0e0e;
+    }
+
+    .saved-wrapper {
+        max-width: 900px;
+        margin: auto;
+        padding: 25px;
+        font-family: Arial, sans-serif;
+        color: #e0d4ff;
+    }
+
+    .saved-wrapper h2 {
+        text-align: center;
+        color: #d6b3ff;
+        margin-bottom: 25px;
+    }
+
+    .saved-card {
+        background: #1a1a1a;
+        border-radius: 16px;
+        padding: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 15px rgba(155, 89, 182, 0.35);
+        transition: transform 0.3s;
+    }
+
+    .saved-card:hover {
+        transform: scale(1.01);
+    }
+
+    .saved-user {
+        font-weight: bold;
+        color: #ffb3ff;
+        margin-bottom: 8px;
+    }
+
+    .saved-card img {
+        width: 100%;
+        max-width: 280px;
+        border-radius: 12px;
+        display: block;
+        margin: 10px 0;
+    }
+
+    .saved-caption {
+        margin: 8px 0;
+        font-size: 14px;
+    }
+
+    .view-btn {
+        display: inline-block;
+        padding: 8px 14px;
+        background: linear-gradient(45deg, #6a0dad, #9b59b6);
+        color: #fff;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .view-btn:hover {
+        box-shadow: 0 0 12px #9b59b6;
+    }
+
+    .empty-msg {
+        text-align: center;
+        color: #aaa;
+        margin-top: 40px;
+    }
+</style>
+
+<div class="saved-wrapper">
+    <h2>💾 Saved Posts</h2>
+
+    {% for item in items %}
+        <div class="saved-card">
+            <p class="saved-user">@{{ item.post.owner.username }}</p>
+
+            {% if item.post.image %}
+                <img src="{{ item.post.image.url }}">
+            {% endif %}
+
+            <p class="saved-caption">{{ item.post.caption }}</p>
+
+            <a href="{% url 'post_detail' item.post.id %}" class="view-btn">View Post</a>
+        </div>
+    {% empty %}
+        <p class="empty-msg">No saved posts yet</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'social/base.html' %}
+{% block content %}
+
+<style>
+body {
+    background: #0e0e0e;
+}
+
+/* Search Container */
+.search-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #181818;
+    border-radius: 16px;
+    box-shadow: 0 0 16px rgba(155, 89, 182, 0.4);
+    font-family: 'Segoe UI', sans-serif;
+    color: #e0d4ff;
+}
+
+/* Title */
+.search-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #d6b3ff;
+}
+
+/* User Card */
+.user-result {
+    background: #1f1f1f;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.user-result:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 12px rgba(155, 89, 182, 0.5);
+}
+
+/* Username Link */
+.user-result a {
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffb3ff;
+}
+
+.user-result a:hover {
+    color: #ffffff;
+}
+
+/* Empty Message */
+.empty-msg {
+    text-align: center;
+    color: #888;
+    margin-top: 30px;
+}
+</style>
+
+<div class="search-container">
+    <h2>🔍 Search Results</h2>
+
+    {% for user in results %}
+        <div class="user-result">
+            <a href="{% url 'profile' user.username %}">
+                @{{ user.username }}
+            </a>
+        </div>
+    {% empty %}
+        <p class="empty-msg">No users found</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

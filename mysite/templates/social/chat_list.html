@@ -1,0 +1,107 @@
+{% extends 'social/base.html' %}
+{% block content %}
+
+<style>
+body {
+    background: #0f0f14;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== Page Container ===== */
+.chatlist-container {
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+/* ===== Title ===== */
+.chatlist-title {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #cfa7ff;
+}
+
+/* ===== Chat Card ===== */
+.chat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    background: #14141f;
+    border-radius: 14px;
+    text-decoration: none;
+    color: white;
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.25);
+    transition: 0.3s ease;
+}
+
+.chat-card:hover {
+    transform: translateY(-3px);
+    background: #1c1c2e;
+}
+
+/* ===== Left Side ===== */
+.chat-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6a0dad, #8a2be2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* ===== Name ===== */
+.chat-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ===== Right Arrow ===== */
+.arrow {
+    font-size: 22px;
+    opacity: 0.7;
+}
+</style>
+
+<div class="chatlist-container">
+
+    <h2 class="chatlist-title">Your Chats</h2>
+
+    {% for room in rooms %}
+        <a href="{% url 'chat_room' room.id %}" class="chat-card">
+            <div class="chat-left">
+
+                {% for user in room.participants.all %}
+                    {% if user != request.user %}
+                        <div class="avatar">
+                            {{ user.username|slice:":1"|upper }}
+                        </div>
+
+                        <div class="chat-name">
+                            {{ user.username }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+
+            <div class="arrow">›</div>
+        </a>
+    {% empty %}
+        <p style="text-align:center; opacity:0.7;">No chats yet.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

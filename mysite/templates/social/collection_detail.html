@@ -1,0 +1,108 @@
+{% extends 'social/base.html' %}
+{% block content %}
+
+<style>
+body {
+    background: #0e0e0e;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== Collection Container ===== */
+.collection-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #181818;
+    border-radius: 20px;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 0 25px rgba(155, 89, 182, 0.35);
+    color: #e0d4ff;
+}
+
+/* Header */
+.collection-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.collection-header h2 {
+    font-size: 26px;
+    color: #d6b3ff;
+    margin-bottom: 6px;
+}
+
+.collection-header p {
+    font-size: 14px;
+    color: #bba3e6;
+}
+
+/* Posts Grid */
+.collection-posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+/* Post Card */
+.collection-post {
+    background: #1f1f1f;
+    border-radius: 16px;
+    padding: 14px;
+    border: 1px solid #2f2f2f;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.collection-post:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 18px rgba(155, 89, 182, 0.4);
+}
+
+/* Post Image */
+.collection-post img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+/* Caption */
+.collection-post p {
+    font-size: 14px;
+    color: #d4c6f0;
+}
+
+/* Empty State */
+.empty-message {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 15px;
+    color: #999;
+}
+</style>
+
+<div class="collection-container">
+
+    <div class="collection-header">
+        <h2>{{ collection.title }}</h2>
+        <p>Created by <b>{{ collection.user.username }}</b></p>
+    </div>
+
+    <h3 style="margin-bottom:18px; color:#cfa8ff;">Posts</h3>
+
+    <div class="collection-posts">
+        {% for post in collection.posts.all %}
+            <div class="collection-post">
+                {% if post.image %}
+                    <img src="{{ post.image.url }}">
+                {% endif %}
+                <p>{{ post.caption }}</p>
+            </div>
+        {% empty %}
+            <p class="empty-message">No posts in this collection.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

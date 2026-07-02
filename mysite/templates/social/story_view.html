@@ -1,0 +1,34 @@
+{% extends 'social/base.html' %}
+{% block content %}
+
+<h2>Stories</h2>
+
+{% for story in stories %}
+<div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    {% if story.image %}
+        <img src="{{ story.image.url }}" width="300">
+    {% endif %}
+    {% if story.video %}
+        <video controls width="300">
+            <source src="{{ story.video.url }}" type="video/mp4">
+        </video>
+    {% endif %}
+    <p>{{ story.text }}</p>
+
+    {% comment %}
+    Uncomment this if you add a view_count field in Story model
+    <p>{{ story.view_count }} views</p>
+    {% endcomment %}
+
+    {% if request.user == story.owner %}
+    <form action="{% url 'delete_story' story.id %}" method="POST">
+        {% csrf_token %}
+        <button type="submit" style="color:red;">Delete Story</button>
+    </form>
+    {% endif %}
+</div>
+{% empty %}
+<p>No active stories</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,428 @@
+{% extends 'social/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+/* ================= GLOBAL ================= */
+body {
+    background: #f2f2f2;
+    color: #000;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard {
+    display: grid;
+    grid-template-columns: 260px 1fr 300px;
+    gap: 24px;
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* ================= LEFT SIDEBAR ================= */
+.sidebar {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #ddd;
+}
+
+.sidebar h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px;
+    margin-bottom: 10px;
+    text-align: center;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #000;
+    color: #000;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ================= SEARCH ================= */
+.search-container form {
+    display: flex;
+    background: #fff;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.search-container input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    outline: none;
+}
+
+.search-container button {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 0 20px;
+}
+
+/* ================= STORIES ================= */
+.stories {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.story-card {
+    text-align: center;
+}
+
+.story-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid #000;
+    object-fit: cover;
+}
+
+.story-username {
+    font-size: 12px;
+}
+
+/* ================= POSTS ================= */
+.post-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid #ddd;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.post-header img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.post-header a {
+    font-weight: 600;
+    text-decoration: none;
+    color: #000;
+}
+
+.post-img {
+    width: 100%;
+    margin: 12px 0;
+    border-radius: 12px;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* .action-btn {
+    border: 1px solid #000;
+    background: transparent;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+} */
+.action-btn {
+    padding: 6px 14px;
+    background-color: transparent;
+    color: black;
+    border: 1px solid black;
+    border-radius: 14px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.action-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* ================= SAVE ================= */
+
+.save-collection-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.save-collection-form select {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 14px;
+    border: 1px solid black;
+    background-color: white;
+    color: black;
+    font-size: 13px;
+}
+
+.save-collection-form button {
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: none;
+    background-color: black;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.save-collection-form button:hover {
+    background-color: #4a1f8c;
+}
+
+
+/* ================= RIGHT BAR ================= */
+.rightbar {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #ddd;
+}
+
+/* PROFILE CARD */
+.profile-box {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-box img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* .profile-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+    
+   
+} */
+
+
+/* .profile-stats a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 600;
+    font-size: 14px;
+} */
+/* .follow-link {
+    color: #111111;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+} */
+
+/* SUGGESTIONS */
+.right-suggestions h4 {
+    margin-bottom: 15px;
+}
+
+.right-suggestion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.right-suggestion img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 8px;
+}
+
+.right-suggestion a {
+    text-decoration: none;
+    color: #000;
+    font-size: 14px;
+}
+
+.follow-btn {
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid #000;
+    background: transparent;
+    cursor: pointer;
+}
+
+.follow-btn:hover {
+    background: #000;
+    color: #fff;
+}
+</style>
+
+<div class="dashboard">
+
+<!-- ================= LEFT SIDEBAR ================= -->
+<div class="sidebar">
+    <h3>Actions</h3>
+    <a href="{% url 'post_create' %}">New Post</a>
+    <a href="{% url 'story_upload' %}">Add Story</a>
+    <a href="{% url 'diary_list' %}">📓 My Diary</a>
+    <a href="{% url 'notifications' %}">🔔 Notifications ({{ unread_count }})</a>
+    <a href="{% url 'chat_list' %}">💬 Chats ({{ user.chatrooms.count }})</a>
+</div>
+
+<!-- ================= MAIN ================= -->
+<div class="main-content">
+
+    <div class="search-container">
+        <form method="get" action="{% url 'search' %}">
+            <input type="text" name="q" placeholder="Search users..." required>
+            <button>Search</button>
+        </form>
+    </div>
+
+    <!-- Stories -->
+    <div class="stories">
+        {% for story in stories %}
+        <a href="{% url 'story_detail' story.id %}">
+            <div class="story-card">
+                {% if story.image %}
+                    <img src="{{ story.image.url }}" class="story-img">
+                {% else %}
+                    <img src="{% static 'default_avatar.png' %}" class="story-img">
+                {% endif %}
+                <div class="story-username">{{ story.author.username }}</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- Posts -->
+    {% for post in posts %}
+    <div class="post-card">
+
+        <div class="post-header">
+            {% if post.owner.profile.avatar %}
+                <img src="{{ post.owner.profile.avatar.url }}">
+            {% else %}
+                <img src="{% static 'default_avatar.png' %}">
+            {% endif %}
+
+            <a href="{% url 'profile' post.owner.username %}">{{ post.owner.username }}</a>
+
+            {% if post.owner != user %}
+            <a href="{% url 'start_chat' post.owner.id %}" class="action-btn">Chat</a>
+            {% endif %}
+        </div>
+
+        {% if post.image %}
+        <img src="{{ post.image.url }}" class="post-img">
+        {% endif %}
+
+        <p>{{ post.caption }}</p>
+
+        <div class="post-actions">
+            <form method="post" action="{% url 'toggle_like' post.id %}">
+                {% csrf_token %}
+                <button class="action-btn">Like</button>
+            </form>
+            <a href="{% url 'post_detail' post.id %}" class="action-btn">View</a>
+            <span>❤ {{ post.like_count }}</span>
+        </div>
+
+        <form method="post" action="{% url 'save_to_collection' post.id %}" class="save-collection-form">
+            {% csrf_token %}
+            <select name="collection_id" required>
+                <option value="">Save to Collection</option>
+                {% for col in user.collections.all %}
+                <option value="{{ col.id }}">{{ col.title }}</option>
+                {% endfor %}
+            </select>
+            <button class="action-btn">Save</button>
+        </form>
+
+    </div>
+    {% endfor %}
+</div>
+
+<!-- ================= RIGHT BAR ================= -->
+<div class="rightbar">
+
+    <!-- PROFILE -->
+    <div class="profile-box">
+        {% if user.profile.avatar %}
+            <img src="{{ user.profile.avatar.url }}">
+        {% else %}
+            <img src="{% static 'default_avatar.png' %}">
+        {% endif %}
+
+        <h4>
+            <a href="{% url 'profile' user.username %}" style="font-size: 20px;">
+                {{ user.username }}
+            </a>
+        </h4>
+
+        <!-- <div class="profile-stats">
+            <a href="{% url 'followers_list' user.username %}" class="follow-link">
+                Followers |{{ followers_count }}
+                
+            </a>
+            <a href="{% url 'following_list' user.username %}" class="follow-link">
+                Followers | {{ following_count }}
+            </a>
+        </div> -->
+    </div>
+   
+
+    <!-- SUGGESTED USERS -->
+    <div class="right-suggestions">
+        <h4>Suggested Users</h4>
+
+        {% for suggestion in suggestions %}
+        <div class="right-suggestion">
+            <a href="{% url 'profile' suggestion.username %}">
+                {% if suggestion.profile.avatar %}
+                    <img src="{{ suggestion.profile.avatar.url }}">
+                {% else %}
+                    <img src="{% static 'default_avatar.png' %}">
+                {% endif %}
+                {{ suggestion.username }}
+            </a>
+
+            <form method="post" action="{% url 'follow_user' suggestion.id %}">
+                {% csrf_token %}
+                <button class="follow-btn">Follow</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</div>
+{% endblock %}

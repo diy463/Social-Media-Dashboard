@@ -1,0 +1,72 @@
+{% extends "social/base.html" %}
+{% block content %}
+
+<style>
+.delete-container {
+    max-width: 500px;
+    margin: 80px auto;
+    background-color: #000; /* black background */
+    color: #fff; /* white text */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+}
+
+.delete-container h3 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.delete-container p {
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+.delete-container button {
+    background-color: #fff; /* white button */
+    color: #000; /* black text */
+    border: none;
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.delete-container button:hover {
+    background-color: #555;
+    color: #fff;
+}
+
+.delete-container a {
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    background-color: transparent;
+    border: 2px solid #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.delete-container a:hover {
+    background-color: #fff;
+    color: #000;
+}
+</style>
+
+<div class="delete-container">
+    <h3>Delete Diary Entry</h3>
+    <p>Are you sure you want to delete "<strong>{{ entry.title }}</strong>"?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+        <a href="{% url 'diary_list' %}">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

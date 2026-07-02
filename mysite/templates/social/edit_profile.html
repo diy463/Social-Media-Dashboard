@@ -1,0 +1,114 @@
+{% extends 'social/base.html' %}
+{% block content %}
+
+<style>
+/* ===== Container ===== */
+.edit-profile-container {
+    max-width: 500px;
+    margin: 70px auto;
+    padding: 40px 35px;
+    background-color: #ffffff; /* white container */
+    border-radius: 20px; /* rounded corners for elegance */
+    border: 1px solid #e0e0e0; /* light subtle border */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* soft shadow for depth */
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #111111;
+}
+
+/* Heading */
+.edit-profile-container h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Form styling */
+.edit-profile-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Input fields */
+.edit-profile-container input,
+.edit-profile-container select,
+.edit-profile-container textarea {
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    background-color: #fdfdfd;
+    color: #111111;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.edit-profile-container input:focus,
+.edit-profile-container select:focus,
+.edit-profile-container textarea:focus {
+    border: 1px solid #000000;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    outline: none;
+}
+
+/* Buttons */
+.edit-profile-container button.btn {
+    padding: 14px 0;
+    background-color: #111111; /* black button */
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-profile-container button.btn:hover {
+    background-color: #333333; /* dark grey hover */
+    transform: translateY(-2px);
+}
+
+/* Cancel link */
+.edit-profile-container a {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #111111;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.edit-profile-container a:hover {
+    color: #555555;
+    transform: translateY(-1px);
+}
+
+/* Optional subtle separator for elegance */
+.edit-profile-container .form-divider {
+    height: 1px;
+    background-color: #e0e0e0;
+    margin: 18px 0;
+    border-radius: 1px;
+}
+</style>
+
+<div class="edit-profile-container">
+    <h2>Edit Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-divider"></div>
+        <button type="submit" class="btn">Save Changes</button>
+    </form>
+
+    <a href="{% url 'profile' request.user.username %}">Cancel</a>
+</div>
+
+{% endblock %}

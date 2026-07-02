@@ -1,0 +1,81 @@
+{% extends 'social/base.html' %}
+{% block content %}
+
+<style>
+.diary-create-container {
+    max-width: 700px;
+    margin: 60px auto;
+    background-color: #000; /* black background */
+    color: #fff; /* white text */
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: 'Arial', sans-serif;
+}
+
+.diary-create-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.diary-create-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.diary-create-container form p {
+    margin-bottom: 15px;
+}
+
+.diary-create-container input,
+.diary-create-container textarea,
+.diary-create-container select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 5px;
+}
+
+.diary-create-container button {
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.diary-create-container button:hover {
+    background-color: #555;
+    color: #fff;
+}
+
+.cancel-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #fff;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.cancel-link:hover {
+    color: #bbb;
+}
+</style>
+
+<div class="diary-create-container">
+    <h2>New Diary Entry</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+    <a href="{% url 'diary_list' %}" class="cancel-link">Cancel / Back</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends 'social/base.html' %}
+{% block content %}
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+    background: #0f0f0f;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== CONTAINER ===== */
+.upload-story-container {
+    max-width: 450px;
+    margin: 70px auto;
+    background: #ffffff;
+    padding: 30px 28px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+}
+
+/* ===== TITLE ===== */
+.upload-story-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #111;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* ===== FORM ===== */
+.upload-story-container form p {
+    margin-bottom: 18px;
+}
+
+.upload-story-container label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* ===== INPUTS ===== */
+.upload-story-container input,
+.upload-story-container textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+    color: #111;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.upload-story-container textarea {
+    resize: none;
+    min-height: 90px;
+}
+
+.upload-story-container input:focus,
+.upload-story-container textarea:focus {
+    outline: none;
+    border-color: #000;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+    background: #fff;
+}
+
+/* ===== FILE INPUT ===== */
+.upload-story-container input[type="file"] {
+    padding: 9px;
+    background: #fff;
+}
+
+/* ===== BUTTON ===== */
+.upload-story-container button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: #000;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.upload-story-container button:hover {
+    background: #222;
+    transform: translateY(-1px);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 500px) {
+    .upload-story-container {
+        margin: 40px 16px;
+        padding: 24px 20px;
+    }
+}
+</style>
+
+<div class="upload-story-container">
+    <h2>📸 Upload Story</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Upload</button>
+    </form>
+</div>
+
+{% endblock %}

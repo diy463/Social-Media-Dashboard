@@ -1,0 +1,14 @@
+<h2>Suggested Users</h2>
+
+{% for user in suggestions %}
+    <div style="border-bottom:1px solid #ddd; padding:10px">
+        <b>{{ user.username }}</b>
+
+        <form method="post" action="{% url 'follow_user' user.username %}">
+            {% csrf_token %}
+            <button type="submit">Follow</button>
+        </form>
+    </div>
+{% empty %}
+    <p>No suggestions available</p>
+{% endfor %}

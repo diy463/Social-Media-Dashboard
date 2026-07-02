@@ -1,0 +1,89 @@
+{% extends 'social/base.html' %}
+{% block content %}
+
+<style>
+.form-box {
+    max-width: 600px;
+    margin: 50px auto;
+    background: #ffffff; /* white background */
+    color: #000; /* black text */
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-family: 'Arial', sans-serif;
+    border: solid black;
+}
+
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+.form-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-box form p {
+    margin-bottom: 15px;
+}
+
+.form-box input,
+.form-box textarea,
+.form-box select {
+    width: 100%;
+    padding: 12px 15px; /* inner padding so text doesn't touch border */
+    border-radius: 8px;  /* slightly more rounded corners */
+    border: 1px solid #ccc;
+    margin-top: 8px;
+    margin-bottom: 15px; /* spacing between fields */
+    font-size: 16px;
+    font-family: inherit;
+    box-sizing: border-box; /* ensures padding doesn't overflow */
+}
+
+.form-box button {
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #000; /* black button */
+    color: #fff; /* white text */
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.form-box button:hover {
+    background-color: #333;
+}
+
+.cancel-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #000;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.cancel-link:hover {
+    color: #555;
+}
+</style>
+
+<div class="form-box">
+    <h2>New Diary Entry</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+
+    <a href="{% url 'diary_list' %}" class="cancel-link">Cancel / Back</a>
+</div>
+
+{% endblock %}
